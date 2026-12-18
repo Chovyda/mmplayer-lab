@@ -1,0 +1,127 @@
+{
+  "mode": "local",
+  "title": "FFmpeg · H.264 CPU decode · 720p",
+  "label_a": "H.264 · 1 thread",
+  "label_b": "H.264 · 4 threads",
+  "screen": "Unknown",
+  "cooldown_s": 0,
+  "thermal": "Unknown",
+  "rounds": [
+    {
+      "order": "AB",
+      "a": {
+        "frames": 300,
+        "seconds": 0.701,
+        "fps": 427.960057
+      },
+      "b": {
+        "frames": 300,
+        "seconds": 0.249,
+        "fps": 1204.819277
+      }
+    },
+    {
+      "order": "BA",
+      "b": {
+        "frames": 300,
+        "seconds": 0.271,
+        "fps": 1107.01107
+      },
+      "a": {
+        "frames": 300,
+        "seconds": 0.636,
+        "fps": 471.698113
+      }
+    },
+    {
+      "order": "AB",
+      "a": {
+        "frames": 300,
+        "seconds": 0.596,
+        "fps": 503.355705
+      },
+      "b": {
+        "frames": 300,
+        "seconds": 0.223,
+        "fps": 1345.29148
+      }
+    },
+    {
+      "order": "BA",
+      "b": {
+        "frames": 300,
+        "seconds": 0.246,
+        "fps": 1219.512195
+      },
+      "a": {
+        "frames": 300,
+        "seconds": 0.595,
+        "fps": 504.201681
+      }
+    },
+    {
+      "order": "AB",
+      "a": {
+        "frames": 300,
+        "seconds": 0.589,
+        "fps": 509.337861
+      },
+      "b": {
+        "frames": 300,
+        "seconds": 0.239,
+        "fps": 1255.230126
+      }
+    },
+    {
+      "order": "BA",
+      "b": {
+        "frames": 300,
+        "seconds": 0.25,
+        "fps": 1200
+      },
+      "a": {
+        "frames": 300,
+        "seconds": 0.597,
+        "fps": 502.512563
+      }
+    }
+  ],
+  "source_sha256": "2d2097e757910c96885c82f76b63ae189e8efb993e00d6eb2ef481698ac84b3a",
+  "variants": {
+    "a": {
+      "executable_sha256": "7ca24f26d6e3f463419ee4f537ddd3acd312c38fe45e678cce08572f26a8bd1a",
+      "args": [
+        "ffmpeg_demo.py",
+        "decode",
+        "{input}",
+        "1"
+      ]
+    },
+    "b": {
+      "executable_sha256": "7ca24f26d6e3f463419ee4f537ddd3acd312c38fe45e678cce08572f26a8bd1a",
+      "args": [
+        "ffmpeg_demo.py",
+        "decode",
+        "{input}",
+        "4"
+      ]
+    }
+  },
+  "warmup_pairs": 1,
+  "timing_scope": "FFmpeg rtime including demux and null output",
+  "summary": {
+    "frames": 300,
+    "pairs": 6,
+    "a": {
+      "median": 502.934134,
+      "min": 427.960057,
+      "max": 509.337861
+    },
+    "b": {
+      "median": 1212.165736,
+      "min": 1107.01107,
+      "max": 1345.29148
+    },
+    "delta_pct": 141.01878438022263
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "title": "FFmpeg · H.264 CPU decode · 720p",
+  "timing_scope": "FFmpeg rtime including demux and null output",
+  "input": "../private/sample.mp4",
+  "expected_frames": 300,
+  "a": {
+    "label": "H.264 · 1 thread",
+    "executable": "{python}",
+    "args": ["ffmpeg_demo.py", "decode", "{input}", "1"]
+  },
+  "b": {
+    "label": "H.264 · 4 threads",
+    "executable": "{python}",
+    "args": ["ffmpeg_demo.py", "decode", "{input}", "4"]
+  }
+}

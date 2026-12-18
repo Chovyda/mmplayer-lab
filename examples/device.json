@@ -1,0 +1,16 @@
+{
+  "title": "ARM64 · decoder A/B",
+  "timing_scope": "Decoder internal timer",
+  "input": "../private/sample.bin",
+  "expected_frames": 300,
+  "a": {
+    "label": "Baseline",
+    "executable": "../private/decoder-a",
+    "args": ["-i", "{input}", "-t", "4"]
+  },
+  "b": {
+    "label": "Candidate",
+    "executable": "../private/decoder-b",
+    "args": ["-i", "{input}", "-t", "4"]
+  }
+}

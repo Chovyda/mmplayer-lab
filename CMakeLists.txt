@@ -1,0 +1,31 @@
+cmake_minimum_required(VERSION 3.16)
+project(MMPlayerLab LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+if(MSVC)
+    add_compile_options(/W4 /utf-8)
+else()
+    add_compile_options(-Wall -Wextra -Wpedantic)
+endif()
+
+add_library(mmbench_core src/benchmark.cpp)
+target_include_directories(mmbench_core PUBLIC src)
+
+add_executable(mmbench src/main.cpp)
+target_link_libraries(mmbench PRIVATE mmbench_core)
+if(MINGW)
+    target_link_options(mmbench PRIVATE -municode)
+endif()
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(mmbench_tests tests/benchmark_tests.cpp)
+    target_link_libraries(mmbench_tests PRIVATE mmbench_core)
+    add_test(NAME core COMMAND mmbench_tests)
+    add_test(NAME cli_help COMMAND mmbench --help)
+    add_test(NAME cli_missing_pair COMMAND mmbench compare single.txt)
+    set_tests_properties(cli_missing_pair PROPERTIES WILL_FAIL TRUE)
+endif()
